@@ -1,0 +1,35 @@
+# Local or single-server deployment: PostgreSQL + the website.
+# Copy .env.example to .env and set AUTH_SECRET and ADMIN_PASSWORD first.
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: archiema
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-archiema}
+      POSTGRES_DB: archiema
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U archiema"]
+      interval: 5s
+      retries: 10
+
+  web:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://archiema:${POSTGRES_PASSWORD:-archiema}@db:5432/archiema
+      UPLOAD_DIR: /app/uploads
+    ports:
+      - "3000:3000"
+    volumes:
+      - uploads:/app/uploads
+
+volumes:
+  pgdata:
+  uploads:
