@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+/* Brand colours taken from the ARCHIEMA packaging and catalogue:
+   charcoal band, white bag, Italian green and red. LYS uses the red accent. */
+@theme {
+  --color-ink: #15191c;
+  --color-ink-2: #1f2427;
+  --color-forest: #17251f;
+  --color-stone: #f7f6f1;
+  --color-sand: #e7e4da;
+  --color-muted: #5d655f;
+  --color-archiema: #13734a;
+  --color-archiema-dark: #0e5737;
+  --color-archiema-light: #e2f0e7;
+  --color-lys: #c0272d;
+  --color-lys-dark: #9b1e23;
+  --color-lys-light: #f8e1e1;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-manrope), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #fff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+/* Subtle tile-grid texture used on dark sections */
+.bg-tiles {
+  background-color: var(--color-ink);
+  background-image:
+    radial-gradient(ellipse at 85% 0%, rgba(19, 115, 74, 0.35), transparent 55%),
+    radial-gradient(ellipse at 0% 100%, rgba(192, 39, 45, 0.22), transparent 50%),
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: auto, auto, 56px 56px, 56px 56px;
+}
+
+.bg-concrete {
+  background-color: var(--color-stone);
+  background-image:
+    radial-gradient(rgba(20, 22, 26, 0.035) 1px, transparent 1px),
+    radial-gradient(rgba(20, 22, 26, 0.025) 1px, transparent 1px);
+  background-size: 7px 7px, 13px 13px;
+  background-position: 0 0, 3px 5px;
+}
+
+.container-x {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 80rem;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 768px) {
+  .container-x {
+    padding-inline: 2rem;
+  }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  padding: 0.8rem 1.5rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+}
+.btn-primary {
+  background: var(--color-archiema);
+  color: #fff;
+}
+.btn-primary:hover {
+  background: var(--color-archiema-dark);
+}
+.btn-ghost {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #fff;
+}
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+.btn-dark {
+  background: var(--color-ink);
+  color: #fff;
+}
+.btn-dark:hover {
+  background: #000;
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Rich text from the admin (plain text with line breaks) */
+.prose-text p + p {
+  margin-top: 0.9rem;
+}
+
+/* Admin form controls */
+.field {
+  display: block;
+  width: 100%;
+  border-radius: 0.5rem;
+  border: 1px solid #d4d4d8;
+  background: #fff;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.9rem;
+}
+.field:focus {
+  outline: 2px solid var(--color-archiema);
+  outline-offset: -1px;
+  border-color: transparent;
+}
+.label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #3f3f46;
+  margin-bottom: 0.3rem;
+}
