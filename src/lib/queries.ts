@@ -1,5 +1,5 @@
 import "server-only";
-import { and, asc, eq, isNull, ne } from "drizzle-orm";
+import { and, asc, eq, isNull, ne, or } from "drizzle-orm";
 import { db } from "./db";
 import { categories, clients, documents, products, type ProductLine } from "./db/schema";
 
@@ -33,11 +33,24 @@ export async function getProductPage(slug: string) {
     ? await db.select().from(categories).where(eq(categories.id, product.categoryId))
     : [];
 
-  const [docs, related] = await Promise.all([
+  const [docs, catalogues, related] = await Promise.all([
     db
       .select()
       .from(documents)
       .where(and(eq(documents.productId, product.id), eq(documents.published, true)))
+      .orderBy(asc(documents.sortOrder), asc(documents.id)),
+    // General catalogues of the same line are offered on every product page too.
+    db
+      .select()
+      .from(documents)
+      .where(
+        and(
+          isNull(documents.productId),
+          eq(documents.type, "catalog"),
+          eq(documents.published, true),
+          or(eq(documents.line, product.line), isNull(documents.line)),
+        ),
+      )
       .orderBy(asc(documents.sortOrder), asc(documents.id)),
     db
       .select()
@@ -53,7 +66,7 @@ export async function getProductPage(slug: string) {
       .limit(3),
   ]);
 
-  return { product, category: category ?? null, documents: docs, related };
+  return { product, category: category ?? null, documents: [...docs, ...catalogues], related };
 }
 
 export async function getDownloads() {

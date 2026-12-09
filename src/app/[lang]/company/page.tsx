@@ -29,8 +29,8 @@ export default async function CompanyPage({ params }: PageProps<"/[lang]/company
             ))}
           </div>
           <div className="grid grid-cols-2 gap-4 lg:sticky lg:top-28">
-            <SceneVisual icon="layers" className="col-span-2 aspect-[16/9]" />
-            <SceneVisual icon="tiles" className="aspect-square" />
+            <SceneVisual icon="layers" src="/images/notched-trowel.jpg" className="col-span-2 aspect-[16/9]" />
+            <SceneVisual icon="tiles" src="/images/grouting.jpg" className="aspect-square" />
             <SceneVisual icon="brush" tone="lys" className="aspect-square" />
           </div>
         </div>

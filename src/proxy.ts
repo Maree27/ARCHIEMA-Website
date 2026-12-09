@@ -2,19 +2,11 @@ import { NextResponse, type NextRequest } from "next/server";
 import { defaultLocale, isLocale, type Locale } from "./lib/i18n/config";
 import { SESSION_COOKIE, verifySession } from "./lib/session";
 
+// English is the default. A visitor who picked another language in the switcher
+// (saved in the NEXT_LOCALE cookie) goes back to that language.
 function preferredLocale(request: NextRequest): Locale {
   const saved = request.cookies.get("NEXT_LOCALE")?.value;
-  if (isLocale(saved)) return saved;
-  const header = request.headers.get("accept-language") ?? "";
-  const wanted = header
-    .split(",")
-    .map((part) => {
-      const [tag, q] = part.trim().split(";q=");
-      return { lang: tag.toLowerCase().split("-")[0], q: q ? Number(q) : 1 };
-    })
-    .sort((a, b) => b.q - a.q);
-  for (const { lang } of wanted) if (isLocale(lang)) return lang;
-  return defaultLocale;
+  return isLocale(saved) ? saved : defaultLocale;
 }
 
 export async function proxy(request: NextRequest) {
@@ -31,7 +23,7 @@ export async function proxy(request: NextRequest) {
   const first = pathname.split("/")[1];
   if (isLocale(first)) return NextResponse.next();
 
-  // No locale in the URL: send the visitor to their preferred language.
+  // No locale in the URL: send the visitor to English (or their saved choice).
   const url = request.nextUrl.clone();
   url.pathname = `/${preferredLocale(request)}${pathname === "/" ? "" : pathname}`;
   return NextResponse.redirect(url);

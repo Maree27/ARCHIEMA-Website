@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import { site } from "@/lib/site";
 import { navItems } from "./Header";
-import { Logo } from "./Logo";
+import { Logo, Tricolore } from "./Logo";
 
 export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const year = new Date().getFullYear();
@@ -10,11 +10,12 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
     <footer className="bg-ink text-white/70">
       <div className="container-x grid gap-10 py-16 md:grid-cols-2 lg:grid-cols-4">
         <div>
-          <Logo light />
+          <Logo light tagline="Adhesives · Sealants · Restoration" />
           <p className="mt-5 max-w-xs text-sm leading-relaxed">{dict.footer.tagline}</p>
           <div className="mt-6 flex gap-2">
-            <span className="rounded-full bg-archiema/20 px-3 py-1 text-xs font-bold tracking-widest text-archiema-light">ARCHIEMA</span>
+            <span className="rounded-full bg-archiema/25 px-3 py-1 text-xs font-bold tracking-widest text-archiema-light">ARCHIEMA</span>
             <span className="rounded-full bg-lys/25 px-3 py-1 text-xs font-bold tracking-widest text-lys-light">LYS</span>
+            <Tricolore className="ml-1 h-1 w-10 self-center" />
           </div>
         </div>
         <div>

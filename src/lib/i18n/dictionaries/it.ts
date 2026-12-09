@@ -22,7 +22,7 @@ const it: Dictionary = {
     lys: { tagline: "Pitture e rivestimenti", description: "Pitture, rivestimenti protettivi e impermeabilizzanti che proteggono e valorizzano ogni superficie." },
   },
   home: {
-    heroEyebrow: "Materiali edili progettati per durare",
+    heroEyebrow: "Tecnologie polimeriche per l'edilizia · dal 1992",
     heroTitle: "Dalla prima piastrella all'ultima mano",
     heroText: "Adesivi, malte, pitture e sistemi impermeabilizzanti progettati insieme, perché ogni strato del tuo progetto lavori con il successivo.",
     pillarsTitle: "I nostri pilastri",
@@ -49,7 +49,7 @@ const it: Dictionary = {
     differenceText: "Sviluppiamo e testiamo le nostre formule nel nostro laboratorio e lavoriamo fianco a fianco con posatori, imprese e progettisti. Il risultato è una gamma semplice da scegliere, facile da applicare e costruita per durare.",
     stats: [
       { value: "2", label: "linee di prodotto" },
-      { value: "9", label: "lingue" },
+      { value: "1992", label: "innovazione e affidabilità" },
       { value: "EN", label: "norme certificate" },
       { value: "24h", label: "risposta tecnica" },
     ],

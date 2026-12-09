@@ -22,7 +22,7 @@ const es: Dictionary = {
     lys: { tagline: "Pinturas y revestimientos", description: "Pinturas, revestimientos protectores e impermeabilizantes que protegen y embellecen cada superficie." },
   },
   home: {
-    heroEyebrow: "Materiales de construcción diseñados para durar",
+    heroEyebrow: "Tecnologías poliméricas para la construcción · desde 1992",
     heroTitle: "De la primera baldosa a la última mano",
     heroText: "Adhesivos, morteros, pinturas y sistemas impermeabilizantes diseñados juntos, para que cada capa de tu proyecto trabaje con la siguiente.",
     pillarsTitle: "Nuestros pilares",
@@ -49,7 +49,7 @@ const es: Dictionary = {
     differenceText: "Desarrollamos y ensayamos nuestras fórmulas en nuestro propio laboratorio y trabajamos junto a aplicadores, constructoras y proyectistas. El resultado es una gama fácil de elegir, fácil de aplicar y hecha para durar.",
     stats: [
       { value: "2", label: "líneas de producto" },
-      { value: "9", label: "idiomas" },
+      { value: "1992", label: "innovación y fiabilidad" },
       { value: "EN", label: "normas certificadas" },
       { value: "24h", label: "respuesta técnica" },
     ],

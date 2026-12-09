@@ -22,7 +22,7 @@ const ca: Dictionary = {
     lys: { tagline: "Pintures i revestiments", description: "Pintures, revestiments protectors i impermeabilitzants que protegeixen i embelleixen cada superfície." },
   },
   home: {
-    heroEyebrow: "Materials de construcció dissenyats per durar",
+    heroEyebrow: "Tecnologies polimèriques per a la construcció · des de 1992",
     heroTitle: "De la primera rajola a l'última capa",
     heroText: "Adhesius, morters, pintures i sistemes impermeabilitzants dissenyats conjuntament, perquè cada capa del teu projecte treballi amb la següent.",
     pillarsTitle: "Els nostres pilars",
@@ -49,7 +49,7 @@ const ca: Dictionary = {
     differenceText: "Desenvolupem i assagem les nostres fórmules al nostre laboratori i treballem al costat d'aplicadors, constructores i projectistes. El resultat és una gamma fàcil de triar, fàcil d'aplicar i feta per durar.",
     stats: [
       { value: "2", label: "línies de producte" },
-      { value: "9", label: "idiomes" },
+      { value: "1992", label: "innovació i fiabilitat" },
       { value: "EN", label: "normes certificades" },
       { value: "24h", label: "resposta tècnica" },
     ],

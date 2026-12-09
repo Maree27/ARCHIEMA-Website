@@ -36,7 +36,7 @@ const en = {
     },
   },
   home: {
-    heroEyebrow: "Building materials engineered to last",
+    heroEyebrow: "Polymer technologies for construction · since 1992",
     heroTitle: "From the first tile to the last coat",
     heroText:
       "Adhesives, mortars, paints and waterproofing systems designed together, so every layer of your project works with the next.",
@@ -77,7 +77,7 @@ const en = {
       "We develop and test our formulas in our own laboratory and work side by side with installers, contractors and designers. The result is a range that is simple to choose, easy to apply and built to last.",
     stats: [
       { value: "2", label: "product lines" },
-      { value: "9", label: "languages" },
+      { value: "1992", label: "innovation and reliability" },
       { value: "EN", label: "certified standards" },
       { value: "24h", label: "technical response" },
     ],

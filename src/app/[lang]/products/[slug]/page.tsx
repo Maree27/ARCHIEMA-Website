@@ -45,10 +45,10 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
           )}
         </div>
         <div className="container-x grid items-center gap-12 pb-20 pt-6 lg:grid-cols-2">
-          <div className="flex aspect-square items-center justify-center rounded-3xl bg-white p-10 shadow-sm ring-1 ring-black/5">
+          <div className={`flex aspect-square items-center justify-center overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-black/5 ${img ? "" : "p-10"}`}>
             {img ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={img} alt={name} className="h-full w-full object-contain" />
+              <img src={img} alt={name} className="h-full w-full object-cover" />
             ) : (
               <ProductVisual line={product.line} name={name} code={product.code} className="h-full w-full" />
             )}

@@ -22,7 +22,7 @@ const pl: Dictionary = {
     lys: { tagline: "Farby i powłoki", description: "Farby, powłoki ochronne i hydroizolacyjne, które chronią i upiększają każdą powierzchnię." },
   },
   home: {
-    heroEyebrow: "Materiały budowlane stworzone na lata",
+    heroEyebrow: "Technologie polimerowe dla budownictwa · od 1992",
     heroTitle: "Od pierwszej płytki do ostatniej warstwy",
     heroText: "Kleje, zaprawy, farby i systemy hydroizolacji projektowane razem, aby każda warstwa Twojej inwestycji współpracowała z kolejną.",
     pillarsTitle: "Nasze filary",
@@ -49,7 +49,7 @@ const pl: Dictionary = {
     differenceText: "Opracowujemy i testujemy receptury we własnym laboratorium i pracujemy ramię w ramię z wykonawcami, firmami budowlanymi i projektantami. Efektem jest oferta łatwa w wyborze, prosta w aplikacji i trwała.",
     stats: [
       { value: "2", label: "linie produktów" },
-      { value: "9", label: "języków" },
+      { value: "1992", label: "innowacyjność i niezawodność" },
       { value: "EN", label: "certyfikowane normy" },
       { value: "24h", label: "odpowiedź techniczna" },
     ],

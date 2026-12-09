@@ -5,7 +5,7 @@ import { ProductVisual } from "./ProductVisual";
 
 export function LineCards({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const lines = [
-    { key: "archiema" as const, name: "ARCHIEMA", bg: "from-archiema to-archiema-dark" },
+    { key: "archiema" as const, name: "ARCHIEMA", bg: "from-ink via-ink-2 to-forest" },
     { key: "lys" as const, name: "LYS", bg: "from-lys to-lys-dark" },
   ];
   return (
@@ -25,12 +25,17 @@ export function LineCards({ locale, dict }: { locale: Locale; dict: Dictionary }
               <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
             </span>
           </div>
+          {l.key === "archiema" ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src="/images/extraflex.jpg" alt="" className="absolute right-6 bottom-6 h-56 w-48 rounded-2xl object-cover shadow-2xl transition duration-500 group-hover:scale-105 md:h-64 md:w-56" />
+          ) : (
           <ProductVisual
             line={l.key}
             name={l.name}
             code={l.key === "lys" ? "COAT" : "C2TE S1"}
             className="absolute -right-6 bottom-0 h-64 w-64 opacity-95 transition duration-500 group-hover:scale-105 md:h-72 md:w-72"
           />
+          )}
         </Link>
       ))}
     </div>

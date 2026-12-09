@@ -71,8 +71,10 @@ Sign in at <http://localhost:3000/admin> with `ADMIN_EMAIL` / `ADMIN_PASSWORD` f
 | `AUTH_SECRET` | Long random string that signs admin sessions (`node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`) |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD` | First admin, created by the seed on an empty database |
 | `UPLOAD_DIR` | Folder for uploaded images and PDFs (default `./uploads`) |
-| `NEXT_PUBLIC_SITE_URL` | Public URL, used in the sitemap |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | Email shown on the site |
+| `SITE_URL` | Public URL, used in the sitemap |
+| `COOKIE_SECURE` | `false` only while testing over plain http |
+| `WEB_PORT` | Port docker compose publishes the site on |
+| `CONTACT_EMAIL` | Email shown on the site |
 | `SEED_SAMPLE_CONTENT` | `false` to create only the admin on first run (no sample products) |
 
 ### Useful scripts
@@ -88,14 +90,26 @@ Sign in at <http://localhost:3000/admin> with `ADMIN_EMAIL` / `ADMIN_PASSWORD` f
 
 ## Deployment
 
-### Option A: Docker on a VPS (recommended)
+### Quick install on an Ubuntu server (one command)
+
+SSH into the server and run:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Maree27/ARCHIEMA-Website/main/deploy/install.sh | sudo WEB_PORT=8090 bash
+```
+
+It installs Docker if needed, downloads the code to `/opt/archiema-website`, creates `.env` with random passwords, and starts the site with its own PostgreSQL on the chosen port (default 8090). It does not touch nginx, ERPNext, MariaDB or anything else on the server, and refuses to start if the port is taken. At the end it prints the site URL and the admin login (shown once). Run the same command again to update to the latest code; data and settings are kept.
+
+`COOKIE_SECURE="false"` is set because the test site runs on plain `http://IP:port`. Once the site has a domain with HTTPS, remove that line from `/opt/archiema-website/.env` and re-run the installer.
+
+### Option A: Docker on a VPS (manual)
 
 Any Linux server with Docker (Hetzner, DigitalOcean, OVH, AWS Lightsail…):
 
 ```bash
 git clone https://github.com/Maree27/ARCHIEMA-Website.git && cd ARCHIEMA-Website
-cp .env.example .env          # set AUTH_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD, NEXT_PUBLIC_SITE_URL
-echo 'POSTGRES_PASSWORD=choose-a-strong-password' >> .env
+cp .env.example .env          # set AUTH_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD, SITE_URL
+echo 'POSTGRES_PASSWORD=choose-a-strong-password' >> .env   # and WEB_PORT if 3000 is taken
 docker compose up -d --build
 ```
 
@@ -118,10 +132,11 @@ These have no persistent disk, so uploads would be lost. To use them, replace th
 
 ## Before going live (placeholders to replace)
 
-- Logo (`src/components/site/Logo.tsx`) and brand colours (`src/app/globals.css`, `@theme`)
+- Logo: `src/components/site/Logo.tsx` is a vector redraw of the flask mark from the packaging; swap in the official vector file when available
+- Brand colours are taken from the packaging (`src/app/globals.css`, `@theme`)
 - Company address, phone and email (`src/lib/site.ts`, `.env`)
 - Legal notice, privacy and cookie texts (`src/app/[lang]/legal/[doc]/page.tsx`)
-- Sample products, PDFs and the fictional client logos (delete or edit them in the admin panel)
-- Photos: product photos are uploaded per product; the illustrations on the home, applications and company pages (`SceneVisual`) can be swapped for real photos
+- Starting content: the 6 ARCHIEMA products and the Italian catalogue come from the client (`seed-assets/`); the client logos are fictional placeholders, and the LYS line has no products yet
+- Photos: site photos in `public/images` come from the client's catalogue; the LYS illustrations (`SceneVisual` without a photo) can be replaced when LYS photos exist
 - Translations of the interface were written for this first version and should be reviewed by native speakers
 - The contact form saves messages in the admin panel; sending them by email needs SMTP details

@@ -22,7 +22,7 @@ const de: Dictionary = {
     lys: { tagline: "Farben und Beschichtungen", description: "Farben, Schutz- und Abdichtungsbeschichtungen, die jede Oberfläche schützen und verschönern." },
   },
   home: {
-    heroEyebrow: "Baustoffe, die auf Dauer gebaut sind",
+    heroEyebrow: "Polymertechnologien für das Bauwesen · seit 1992",
     heroTitle: "Von der ersten Fliese bis zum letzten Anstrich",
     heroText: "Kleber, Mörtel, Farben und Abdichtungssysteme, gemeinsam entwickelt, damit jede Schicht Ihres Projekts mit der nächsten zusammenarbeitet.",
     pillarsTitle: "Unsere Grundpfeiler",
@@ -49,7 +49,7 @@ const de: Dictionary = {
     differenceText: "Wir entwickeln und prüfen unsere Rezepturen im eigenen Labor und arbeiten eng mit Verarbeitern, Bauunternehmen und Planern zusammen. Das Ergebnis ist ein Sortiment, das einfach zu wählen, leicht zu verarbeiten und langlebig ist.",
     stats: [
       { value: "2", label: "Produktlinien" },
-      { value: "9", label: "Sprachen" },
+      { value: "1992", label: "Innovation und Zuverlässigkeit" },
       { value: "EN", label: "zertifizierte Normen" },
       { value: "24h", label: "technische Antwort" },
     ],

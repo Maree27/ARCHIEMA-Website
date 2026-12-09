@@ -22,7 +22,7 @@ const pt: Dictionary = {
     lys: { tagline: "Tintas e revestimentos", description: "Tintas, revestimentos de proteção e impermeabilizantes que protegem e embelezam todas as superfícies." },
   },
   home: {
-    heroEyebrow: "Materiais de construção feitos para durar",
+    heroEyebrow: "Tecnologias poliméricas para a construção · desde 1992",
     heroTitle: "Do primeiro azulejo à última demão",
     heroText: "Colas, argamassas, tintas e sistemas de impermeabilização concebidos em conjunto, para que cada camada do seu projeto trabalhe com a seguinte.",
     pillarsTitle: "Os nossos pilares",
@@ -49,7 +49,7 @@ const pt: Dictionary = {
     differenceText: "Desenvolvemos e testamos as nossas fórmulas no nosso laboratório e trabalhamos lado a lado com aplicadores, construtores e projetistas. O resultado é uma gama fácil de escolher, fácil de aplicar e feita para durar.",
     stats: [
       { value: "2", label: "linhas de produto" },
-      { value: "9", label: "idiomas" },
+      { value: "1992", label: "inovação e fiabilidade" },
       { value: "EN", label: "normas certificadas" },
       { value: "24h", label: "resposta técnica" },
     ],

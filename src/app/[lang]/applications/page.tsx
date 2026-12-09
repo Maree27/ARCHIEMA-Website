@@ -6,6 +6,8 @@ import { SceneVisual } from "@/components/site/SceneVisual";
 import { loadLocale } from "@/lib/page";
 
 // Which product lines fit each application (same order as dictionary items).
+const photos = ["/images/tiling-floor.jpg", "/images/concrete-repair.jpg", undefined, undefined, "/images/fluid-mortar.jpg", "/images/grouting.jpg"];
+
 const linesFor: ("archiema" | "lys")[][] = [
   ["archiema"],
   ["archiema"],
@@ -29,7 +31,7 @@ export default async function ApplicationsPage({ params }: PageProps<"/[lang]/ap
         <div className="container-x space-y-20">
           {dict.applications.items.map((a, i) => (
             <div key={a.title} className="grid items-center gap-10 md:grid-cols-2 md:gap-16">
-              <SceneVisual icon={applicationIcons[i]} tone={linesFor[i][0] === "lys" ? "lys" : i % 2 ? "lys" : "archiema"} className={`aspect-[16/10] ${i % 2 ? "md:order-2" : ""}`} />
+              <SceneVisual icon={applicationIcons[i]} src={photos[i]} tone={linesFor[i][0] === "lys" ? "lys" : i % 2 ? "lys" : "archiema"} className={`aspect-[16/10] ${i % 2 ? "md:order-2" : ""}`} />
               <div>
                 <FeatureIcon name={applicationIcons[i]} className="h-9 w-9 text-archiema" />
                 <h2 className="mt-4 text-3xl font-extrabold">{a.title}</h2>

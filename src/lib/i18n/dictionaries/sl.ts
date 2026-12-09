@@ -22,7 +22,7 @@ const sl: Dictionary = {
     lys: { tagline: "Barve in premazi", description: "Barve, zaščitni in hidroizolacijski premazi, ki ščitijo in polepšajo vsako površino." },
   },
   home: {
-    heroEyebrow: "Gradbeni materiali, narejeni za dolgo življenje",
+    heroEyebrow: "Polimerne tehnologije za gradbeništvo · od 1992",
     heroTitle: "Od prve ploščice do zadnjega premaza",
     heroText: "Lepila, malte, barve in hidroizolacijski sistemi, razviti skupaj, da vsak sloj vašega projekta deluje z naslednjim.",
     pillarsTitle: "Naši stebri",
@@ -49,7 +49,7 @@ const sl: Dictionary = {
     differenceText: "Formule razvijamo in preizkušamo v lastnem laboratoriju ter tesno sodelujemo z izvajalci, gradbinci in projektanti. Rezultat je ponudba, ki jo je enostavno izbrati, preprosto nanesti in je narejena za dolgo življenje.",
     stats: [
       { value: "2", label: "liniji izdelkov" },
-      { value: "9", label: "jezikov" },
+      { value: "1992", label: "inovativnost in zanesljivost" },
       { value: "EN", label: "certificirani standardi" },
       { value: "24h", label: "tehnični odziv" },
     ],

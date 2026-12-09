@@ -15,10 +15,10 @@ export function ProductCard({ product, locale, cta }: { product: Product; locale
       href={`/${locale}/products/${product.slug}`}
       className="group flex flex-col overflow-hidden rounded-2xl border border-black/5 bg-white transition hover:-translate-y-1 hover:shadow-xl"
     >
-      <div className="bg-concrete flex aspect-[4/3] items-center justify-center p-6">
+      <div className={`bg-concrete relative flex aspect-[4/3] items-center justify-center overflow-hidden ${img ? "" : "p-6"}`}>
         {img ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={img} alt={name} className="h-full w-full object-contain transition group-hover:scale-105" />
+          <img src={img} alt={name} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
         ) : (
           <ProductVisual line={product.line} name={name} code={product.code} className="h-full w-full transition group-hover:scale-105" />
         )}

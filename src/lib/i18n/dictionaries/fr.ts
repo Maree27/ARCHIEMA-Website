@@ -22,7 +22,7 @@ const fr: Dictionary = {
     lys: { tagline: "Peintures et revêtements", description: "Peintures, revêtements de protection et d'étanchéité qui protègent et embellissent chaque surface." },
   },
   home: {
-    heroEyebrow: "Des matériaux de construction conçus pour durer",
+    heroEyebrow: "Technologies polymères pour le bâtiment · depuis 1992",
     heroTitle: "Du premier carreau à la dernière couche",
     heroText: "Colles, mortiers, peintures et systèmes d'étanchéité conçus ensemble, pour que chaque couche de votre projet fonctionne avec la suivante.",
     pillarsTitle: "Nos piliers",
@@ -49,7 +49,7 @@ const fr: Dictionary = {
     differenceText: "Nous développons et testons nos formules dans notre propre laboratoire et travaillons aux côtés des applicateurs, entreprises et prescripteurs. Le résultat : une gamme simple à choisir, facile à appliquer et faite pour durer.",
     stats: [
       { value: "2", label: "gammes de produits" },
-      { value: "9", label: "langues" },
+      { value: "1992", label: "innovation et fiabilité" },
       { value: "EN", label: "normes certifiées" },
       { value: "24h", label: "réponse technique" },
     ],

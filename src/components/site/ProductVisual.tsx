@@ -15,7 +15,7 @@ export function ProductVisual({
   code?: string;
   className?: string;
 }) {
-  const color = line === "lys" ? "#1f6fb5" : "#c8552b";
+  const color = line === "lys" ? "#c0272d" : "#1f2427";
   const label = (code || name).slice(0, 14);
   if (line === "lys") {
     return (
@@ -39,7 +39,8 @@ export function ProductVisual({
       <path d="M46 30q54-10 108 0l6 140q-60 12-120 0Z" fill="#fbfaf8" stroke="#ddd6cc" strokeWidth="2" />
       <path d="M46 30q54-10 108 0l1 14q-55-9-110 0Z" fill="#e9e3da" />
       <path d="M44 64h112v58H44Z" fill={color} />
-      <rect x="44" y="122" width="112" height="6" fill="#14161a" />
+      <rect x="44" y="122" width="38" height="5" fill="#13874b" />
+      <rect x="118" y="122" width="38" height="5" fill="#c7262e" />
       <text x="100" y="88" textAnchor="middle" fontFamily="Arial, sans-serif" fontWeight="800" fontSize="13" fill="#fff" letterSpacing="2">ARCHIEMA</text>
       <text x="100" y="108" textAnchor="middle" fontFamily="Arial, sans-serif" fontWeight="600" fontSize="10" fill="#fff">{label}</text>
       <text x="100" y="155" textAnchor="middle" fontFamily="Arial, sans-serif" fontWeight="700" fontSize="11" fill="#6b6f76">25 kg</text>
